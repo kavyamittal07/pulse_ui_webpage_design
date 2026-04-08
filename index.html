@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseUI — Interactive Web Elements</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Epilogue:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════ HEADER ══════════════════════════════ -->
+  <header class="site-header js-header">
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="PulseUI Home">
+        <span class="logo-icon" aria-hidden="true">⬡</span>
+        <span>PulseUI</span>
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="#demos"     class="nav-link">Demos</a>
+        <a href="#theory"    class="nav-link">Theory</a>
+        <a href="#challenge" class="nav-link">Challenge</a>
+      </nav>
+      <!-- DARK MODE TOGGLE — implements the Case Study from Slide 16 -->
+      <button
+        class="theme-toggle js-theme-toggle"
+        aria-label="Toggle dark mode"
+        aria-pressed="false"
+        title="Toggle dark/light mode"
+      >
+        <span class="toggle-track" aria-hidden="true">
+          <span class="toggle-thumb">
+            <span class="icon-sun">☀</span>
+            <span class="icon-moon">☽</span>
+          </span>
+        </span>
+        <span class="toggle-label js-theme-label">Light</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════ HERO ══════════════════════════════ -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-noise" aria-hidden="true"></div>
+    <div class="container hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          Project 3 · DecodeLabs · Batch 2026
+        </div>
+        <h1 id="hero-heading">
+          Engineering the<br/>
+          <em>Client-Side</em><br/>
+          Nervous System
+        </h1>
+        <p class="hero-sub">
+          JavaScript breathes life into static HTML. Every click, every keystroke,
+          every state change — wired through the DOM's living map.
+        </p>
+        <div class="ipo-strip" aria-label="IPO Loop: Input, Process, Output">
+          <div class="ipo-node ipo-input">
+            <span class="ipo-label">INPUT</span>
+            <span class="ipo-desc">User Event</span>
+          </div>
+          <div class="ipo-arrow" aria-hidden="true">→</div>
+          <div class="ipo-node ipo-process">
+            <span class="ipo-label">PROCESS</span>
+            <span class="ipo-desc">JS Logic</span>
+          </div>
+          <div class="ipo-arrow" aria-hidden="true">→</div>
+          <div class="ipo-node ipo-output">
+            <span class="ipo-label">OUTPUT</span>
+            <span class="ipo-desc">DOM Mutation</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="code-window">
+          <div class="cw-bar">
+            <span class="cw-dot dot-red"></span>
+            <span class="cw-dot dot-yellow"></span>
+            <span class="cw-dot dot-green"></span>
+            <span class="cw-title">app.js</span>
+          </div>
+          <pre class="cw-code"><code><span class="c-comment">// 1. INPUT — Wire the nerve</span>
+<span class="c-kw">const</span> btn <span class="c-op">=</span> document
+  .<span class="c-fn">querySelector</span>(<span class="c-str">'.js-toggle'</span>);
+
+btn.<span class="c-fn">addEventListener</span>(
+  <span class="c-str">'click'</span>, handleToggle
+);
+
+<span class="c-comment">// 2. PROCESS — State logic</span>
+<span class="c-kw">let</span> isDark <span class="c-op">=</span> <span class="c-val">false</span>;
+
+<span class="c-kw">function</span> <span class="c-fn">handleToggle</span>() {
+  isDark <span class="c-op">=</span> <span class="c-op">!</span>isDark;
+
+<span class="c-comment">  // 3. OUTPUT — Mutate DOM</span>
+  document.body.classList
+    .<span class="c-fn">toggle</span>(<span class="c-str">'is-dark'</span>, isDark);
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ INTERACTIVE DEMOS ══════════════════ -->
+  <section class="section" id="demos" aria-labelledby="demos-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// Interactive Demos</span>
+        <h2 id="demos-heading">Live Components</h2>
+        <p class="section-sub">Click everything. Every element is wired with real JavaScript.</p>
+      </div>
+
+      <div class="demos-grid">
+
+        <!-- ── 01: COUNTER ── -->
+        <article class="demo-card" aria-label="Counter Demo">
+          <div class="demo-header">
+            <span class="demo-num">01</span>
+            <h3>State Counter</h3>
+            <span class="demo-tag">let · state · DOM</span>
+          </div>
+          <div class="demo-body">
+            <div class="counter-display" aria-live="polite" aria-atomic="true">
+              <span class="counter-value js-counter-value">0</span>
+              <span class="counter-label">current value</span>
+            </div>
+            <div class="counter-controls">
+              <button class="btn btn-outline js-counter-dec" aria-label="Decrease counter">−</button>
+              <button class="btn btn-ghost js-counter-reset" aria-label="Reset counter">↺</button>
+              <button class="btn btn-primary js-counter-inc" aria-label="Increase counter">+</button>
+            </div>
+            <p class="demo-note">State: <code>let count = 0</code></p>
+          </div>
+        </article>
+
+        <!-- ── 02: TABS ── -->
+        <article class="demo-card" aria-label="Tab Switcher Demo">
+          <div class="demo-header">
+            <span class="demo-num">02</span>
+            <h3>Tab Switcher</h3>
+            <span class="demo-tag">classList · is-active</span>
+          </div>
+          <div class="demo-body">
+            <div class="tabs" role="tablist" aria-label="Web Layer Concepts">
+              <button class="tab-btn is-active js-tab-btn" role="tab" aria-selected="true"
+                aria-controls="tab-html" id="tab-btn-html" data-tab="html">HTML</button>
+              <button class="tab-btn js-tab-btn" role="tab" aria-selected="false"
+                aria-controls="tab-css" id="tab-btn-css" data-tab="css">CSS</button>
+              <button class="tab-btn js-tab-btn" role="tab" aria-selected="false"
+                aria-controls="tab-js" id="tab-btn-js" data-tab="js">JS</button>
+            </div>
+            <div class="tab-panels">
+              <div class="tab-panel is-active" id="tab-html" role="tabpanel" aria-labelledby="tab-btn-html">
+                <p class="tab-icon" aria-hidden="true">🦴</p>
+                <strong>The Bones</strong>
+                <p>Semantic structure. The scaffolding the browser parses into the DOM tree.</p>
+              </div>
+              <div class="tab-panel" id="tab-css" role="tabpanel" aria-labelledby="tab-btn-css">
+                <p class="tab-icon" aria-hidden="true">🎨</p>
+                <strong>The Skin</strong>
+                <p>Visual presentation. CSS defines appearance — JS controls which classes are applied.</p>
+              </div>
+              <div class="tab-panel" id="tab-js" role="tabpanel" aria-labelledby="tab-btn-js">
+                <p class="tab-icon" aria-hidden="true">⚡</p>
+                <strong>The Nervous System</strong>
+                <p>Event listeners, state management, and DOM mutations bring it all to life.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── 03: ACCORDION ── -->
+        <article class="demo-card" aria-label="Accordion Demo">
+          <div class="demo-header">
+            <span class="demo-num">03</span>
+            <h3>Accordion</h3>
+            <span class="demo-tag">toggle · aria-expanded</span>
+          </div>
+          <div class="demo-body">
+            <div class="accordion js-accordion">
+              <div class="accordion-item">
+                <button class="accordion-trigger js-accordion-trigger"
+                  aria-expanded="false" aria-controls="acc-1">
+                  <span>What is the DOM?</span>
+                  <span class="acc-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="accordion-panel" id="acc-1" role="region">
+                  <p>The Document Object Model is the browser's volatile, living map of your HTML. It translates static markup into a tree of JavaScript-accessible objects.</p>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <button class="accordion-trigger js-accordion-trigger"
+                  aria-expanded="false" aria-controls="acc-2">
+                  <span>What is an Event Listener?</span>
+                  <span class="acc-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="accordion-panel" id="acc-2" role="region">
+                  <p>An event listener attaches a callback to a DOM node. When the specified event fires (click, keypress…), the function executes — the INPUT phase of the IPO loop.</p>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <button class="accordion-trigger js-accordion-trigger"
+                  aria-expanded="false" aria-controls="acc-3">
+                  <span>const vs let vs var?</span>
+                  <span class="acc-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="accordion-panel" id="acc-3" role="region">
+                  <p><strong>const</strong> — immutable binding, default choice. <strong>let</strong> — mutable, block-scoped, for state variables. <strong>var</strong> — avoid; function-scoped and prone to hoisting bugs.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── 04: DYNAMIC LIST ── -->
+        <article class="demo-card" aria-label="Dynamic List Demo">
+          <div class="demo-header">
+            <span class="demo-num">04</span>
+            <h3>Dynamic List</h3>
+            <span class="demo-tag">createElement · appendChild</span>
+          </div>
+          <div class="demo-body">
+            <div class="list-input-row">
+              <input type="text" class="text-input js-list-input"
+                id="listInput" placeholder="Type a skill…"
+                aria-label="Add a skill to the list" maxlength="40" />
+              <button class="btn btn-primary js-list-add" aria-label="Add to list">Add</button>
+            </div>
+            <ul class="dynamic-list js-dynamic-list" aria-live="polite" aria-label="Skills list">
+              <li class="list-item">
+                <span>JavaScript Basics</span>
+                <button class="list-delete js-list-delete" aria-label="Remove JavaScript Basics">✕</button>
+              </li>
+              <li class="list-item">
+                <span>DOM Manipulation</span>
+                <button class="list-delete js-list-delete" aria-label="Remove DOM Manipulation">✕</button>
+              </li>
+            </ul>
+            <p class="demo-note">Uses <code>document.createElement()</code></p>
+          </div>
+        </article>
+
+        <!-- ── 05: FORM VALIDATION (wide) ── -->
+        <article class="demo-card demo-card--wide" aria-label="Form Validation Demo">
+          <div class="demo-header">
+            <span class="demo-num">05</span>
+            <h3>Live Form Validation</h3>
+            <span class="demo-tag">input events · classList · textContent</span>
+          </div>
+          <div class="demo-body">
+            <form class="live-form js-live-form" novalidate aria-label="Registration form">
+              <div class="form-row">
+                <div class="field-group js-field" data-field="username">
+                  <label for="username">Username</label>
+                  <input type="text" id="username" class="text-input js-input"
+                    placeholder="min 3 characters" autocomplete="username"
+                    aria-describedby="username-msg" />
+                  <span class="field-msg" id="username-msg" aria-live="polite"></span>
+                </div>
+                <div class="field-group js-field" data-field="email">
+                  <label for="reg-email">Email</label>
+                  <input type="email" id="reg-email" class="text-input js-input"
+                    placeholder="you@example.com" autocomplete="email"
+                    aria-describedby="email-msg" />
+                  <span class="field-msg" id="email-msg" aria-live="polite"></span>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field-group js-field" data-field="password">
+                  <label for="reg-password">Password</label>
+                  <input type="password" id="reg-password" class="text-input js-input"
+                    placeholder="min 8 chars, 1 number" autocomplete="new-password"
+                    aria-describedby="password-msg" />
+                  <span class="field-msg" id="password-msg" aria-live="polite"></span>
+                  <div class="password-strength" aria-hidden="true">
+                    <div class="strength-bar js-strength-bar"></div>
+                  </div>
+                </div>
+                <div class="field-group js-field" data-field="confirm">
+                  <label for="confirm">Confirm Password</label>
+                  <input type="password" id="confirm" class="text-input js-input"
+                    placeholder="repeat password" autocomplete="new-password"
+                    aria-describedby="confirm-msg" />
+                  <span class="field-msg" id="confirm-msg" aria-live="polite"></span>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary js-form-submit">Create Account</button>
+              <div class="form-result js-form-result" aria-live="polite"></div>
+            </form>
+          </div>
+        </article>
+
+        <!-- ── 06: GALLERY LIGHTBOX ── -->
+        <article class="demo-card" aria-label="Gallery Lightbox Demo">
+          <div class="demo-header">
+            <span class="demo-num">06</span>
+            <h3>Gallery Lightbox</h3>
+            <span class="demo-tag">modal · keyboard nav</span>
+          </div>
+          <div class="demo-body">
+            <div class="gallery-grid">
+              <button class="gallery-thumb js-gallery-open" data-index="0" aria-label="Open HTML card">
+                <div class="gallery-placeholder gp-1" aria-hidden="true"><span>&lt;/&gt;</span></div>
+                <span class="gallery-caption">HTML</span>
+              </button>
+              <button class="gallery-thumb js-gallery-open" data-index="1" aria-label="Open CSS card">
+                <div class="gallery-placeholder gp-2" aria-hidden="true"><span>{ }</span></div>
+                <span class="gallery-caption">CSS</span>
+              </button>
+              <button class="gallery-thumb js-gallery-open" data-index="2" aria-label="Open JS card">
+                <div class="gallery-placeholder gp-3" aria-hidden="true"><span>( )</span></div>
+                <span class="gallery-caption">JS</span>
+              </button>
+              <button class="gallery-thumb js-gallery-open" data-index="3" aria-label="Open DOM card">
+                <div class="gallery-placeholder gp-4" aria-hidden="true"><span>⬡</span></div>
+                <span class="gallery-caption">DOM</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── 07: TWEET COUNTER ── -->
+        <article class="demo-card" aria-label="Tweet Counter Demo">
+          <div class="demo-header">
+            <span class="demo-num">07</span>
+            <h3>Tweet Counter</h3>
+            <span class="demo-tag">input event · live update</span>
+          </div>
+          <div class="demo-body">
+            <div class="tweet-composer">
+              <textarea class="tweet-input js-tweet-input"
+                placeholder="What's on your mind? (max 280 chars)"
+                maxlength="280" rows="4"
+                aria-label="Tweet composer"
+                aria-describedby="tweet-counter"></textarea>
+              <div class="tweet-footer">
+                <div class="tweet-count-wrap">
+                  <svg class="tweet-ring" viewBox="0 0 36 36" aria-hidden="true">
+                    <circle class="ring-bg" cx="18" cy="18" r="15.9"/>
+                    <circle class="ring-fill js-tweet-ring" cx="18" cy="18" r="15.9"
+                      stroke-dasharray="100 100" stroke-dashoffset="100"/>
+                  </svg>
+                  <span class="tweet-remaining js-tweet-remaining" id="tweet-counter" aria-live="polite">280</span>
+                </div>
+                <button class="btn btn-primary js-tweet-post" disabled aria-label="Post tweet">Post</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── 08: STAR RATING ── -->
+        <article class="demo-card" aria-label="Skill Rating Demo">
+          <div class="demo-header">
+            <span class="demo-num">08</span>
+            <h3>Skill Rating</h3>
+            <span class="demo-tag">mouseover · data attributes</span>
+          </div>
+          <div class="demo-body">
+            <div class="ratings-list">
+              <div class="rating-row">
+                <span class="rating-label">HTML</span>
+                <div class="stars js-stars" data-skill="HTML" role="group" aria-label="Rate HTML">
+                  <button class="star js-star" data-value="1" aria-label="1 star">★</button>
+                  <button class="star js-star" data-value="2" aria-label="2 stars">★</button>
+                  <button class="star js-star" data-value="3" aria-label="3 stars">★</button>
+                  <button class="star js-star" data-value="4" aria-label="4 stars">★</button>
+                  <button class="star js-star" data-value="5" aria-label="5 stars">★</button>
+                </div>
+                <span class="rating-result js-rating-result" aria-live="polite">—</span>
+              </div>
+              <div class="rating-row">
+                <span class="rating-label">CSS</span>
+                <div class="stars js-stars" data-skill="CSS" role="group" aria-label="Rate CSS">
+                  <button class="star js-star" data-value="1" aria-label="1 star">★</button>
+                  <button class="star js-star" data-value="2" aria-label="2 stars">★</button>
+                  <button class="star js-star" data-value="3" aria-label="3 stars">★</button>
+                  <button class="star js-star" data-value="4" aria-label="4 stars">★</button>
+                  <button class="star js-star" data-value="5" aria-label="5 stars">★</button>
+                </div>
+                <span class="rating-result js-rating-result" aria-live="polite">—</span>
+              </div>
+              <div class="rating-row">
+                <span class="rating-label">JS</span>
+                <div class="stars js-stars" data-skill="JS" role="group" aria-label="Rate JavaScript">
+                  <button class="star js-star" data-value="1" aria-label="1 star">★</button>
+                  <button class="star js-star" data-value="2" aria-label="2 stars">★</button>
+                  <button class="star js-star" data-value="3" aria-label="3 stars">★</button>
+                  <button class="star js-star" data-value="4" aria-label="4 stars">★</button>
+                  <button class="star js-star" data-value="5" aria-label="5 stars">★</button>
+                </div>
+                <span class="rating-result js-rating-result" aria-live="polite">—</span>
+              </div>
+            </div>
+            <p class="demo-note">State in <code>const ratings = {}</code></p>
+          </div>
+        </article>
+
+      </div><!-- /demos-grid -->
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ THEORY ══════════════════════════════ -->
+  <section class="section section-alt" id="theory" aria-labelledby="theory-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// Theory</span>
+        <h2 id="theory-heading">Core Concepts</h2>
+      </div>
+      <div class="theory-grid">
+        <div class="theory-card">
+          <div class="theory-icon" aria-hidden="true">⬡</div>
+          <h3>The DOM</h3>
+          <p>A living tree of objects parsed from HTML. Rebuilt every page load. JavaScript reads and mutates it via a programmatic API.</p>
+          <code class="theory-code">document.querySelector('.js-btn')</code>
+        </div>
+        <div class="theory-card">
+          <div class="theory-icon" aria-hidden="true">⚡</div>
+          <h3>Event Listeners</h3>
+          <p>Target a DOM node, listen for a signal, attach a function. That function fires every time the specified event occurs.</p>
+          <code class="theory-code">el.addEventListener('click', fn)</code>
+        </div>
+        <div class="theory-card">
+          <div class="theory-icon" aria-hidden="true">◎</div>
+          <h3>State Variables</h3>
+          <p>Variables that hold the current truth of the UI. When state mutates, the interface must reflect it immediately.</p>
+          <code class="theory-code">let count = 0; count++;</code>
+        </div>
+        <div class="theory-card">
+          <div class="theory-icon" aria-hidden="true">≋</div>
+          <h3>classList API</h3>
+          <p>Professional standard. JS toggles classes; CSS handles animation. Decoupled, maintainable, and predictable.</p>
+          <code class="theory-code">el.classList.toggle('is-open')</code>
+        </div>
+        <div class="theory-card">
+          <div class="theory-icon" aria-hidden="true">▣</div>
+          <h3>textContent</h3>
+          <p>Safe DOM text injection. Never use innerHTML with user data — it opens XSS attack vectors. Always prefer textContent.</p>
+          <code class="theory-code">el.textContent = currentScore</code>
+        </div>
+        <div class="theory-card">
+          <div class="theory-icon" aria-hidden="true">↗</div>
+          <h3>createElement</h3>
+          <p>Build entire node subtrees in memory, then attach in one operation. Faster than repeated innerHTML mutations.</p>
+          <code class="theory-code">document.createElement('li')</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ IPO VISUALIZER ══════════════════════ -->
+  <section class="section" id="challenge" aria-labelledby="challenge-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// Challenge</span>
+        <h2 id="challenge-heading">IPO Visualizer</h2>
+        <p class="section-sub">Watch the Input → Process → Output loop execute in real time.</p>
+      </div>
+      <div class="ipo-visualizer">
+        <div class="ipo-stage" id="stage-input">
+          <div class="ipo-stage-label">INPUT</div>
+          <div class="ipo-stage-body">
+            <p>Event: <strong class="js-ipo-event">—</strong></p>
+            <p>Target: <strong class="js-ipo-target">—</strong></p>
+            <p>Value: <strong class="js-ipo-value">—</strong></p>
+          </div>
+        </div>
+        <div class="ipo-connector" aria-hidden="true"><span class="conn-arrow">→</span></div>
+        <div class="ipo-stage" id="stage-process">
+          <div class="ipo-stage-label">PROCESS</div>
+          <div class="ipo-stage-body">
+            <p>Action: <strong class="js-ipo-action">—</strong></p>
+            <p>Before: <strong class="js-ipo-before">—</strong></p>
+            <p>After: <strong class="js-ipo-after">—</strong></p>
+          </div>
+        </div>
+        <div class="ipo-connector" aria-hidden="true"><span class="conn-arrow">→</span></div>
+        <div class="ipo-stage" id="stage-output">
+          <div class="ipo-stage-label">OUTPUT</div>
+          <div class="ipo-stage-body">
+            <p>DOM: <strong class="js-ipo-dom">—</strong></p>
+            <p>Element: <strong class="js-ipo-element">—</strong></p>
+            <p>Class: <strong class="js-ipo-class">—</strong></p>
+          </div>
+        </div>
+      </div>
+      <div class="ipo-controls">
+        <button class="btn btn-primary js-ipo-btn" data-action="theme">Toggle Theme</button>
+        <button class="btn btn-outline js-ipo-btn" data-action="counter">Increment Counter</button>
+        <button class="btn btn-outline js-ipo-btn" data-action="accordion">Open Accordion</button>
+      </div>
+      <p class="ipo-hint">↑ Click a button to trace the IPO loop live</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ FOOTER ══════════════════════════════ -->
+  <footer class="site-footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="logo-icon" aria-hidden="true">⬡</span>
+          <span>PulseUI</span>
+        </div>
+        <p class="footer-text">Project 3 · Interactive Web Elements · DecodeLabs · Batch 2026</p>
+        <p class="footer-tech">
+          <code>addEventListener</code> ·
+          <code>classList.toggle()</code> ·
+          <code>createElement()</code> ·
+          <code>textContent</code>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════ GALLERY LIGHTBOX ══════════════════ -->
+  <div class="lightbox js-lightbox" id="lightbox"
+    role="dialog" aria-modal="true" aria-label="Image lightbox" aria-hidden="true">
+    <button class="lightbox-close js-lightbox-close" aria-label="Close lightbox">✕</button>
+    <button class="lightbox-prev js-lightbox-prev" aria-label="Previous item">‹</button>
+    <button class="lightbox-next js-lightbox-next" aria-label="Next item">›</button>
+    <div class="lightbox-content">
+      <div class="lightbox-visual js-lightbox-visual" aria-hidden="true"></div>
+      <div class="lightbox-info">
+        <h3 class="js-lightbox-title"></h3>
+        <p class="js-lightbox-desc"></p>
+        <span class="lightbox-counter js-lightbox-counter"></span>
+      </div>
+    </div>
+  </div>
+  <div class="lightbox-backdrop js-lightbox-backdrop" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
